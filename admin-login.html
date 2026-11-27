@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal Login — iConnect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-canvas"></div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #ffffff; font-weight: 800; font-size: 1.55rem;">
+        <svg width="46" height="46" viewBox="0 0 136 130" xmlns="http://w3.org" style="border-radius: 11px; background: #161b1e; padding: 5px; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0;">
+          <defs>
+            <linearGradient id="icGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e87a46"/>
+              <stop offset="100%" stop-color="#24b393"/>
+            </linearGradient>
+          </defs>
+          <!-- Graduation Cap Mortarboard -->
+          <polygon points="62,8 98,24 62,40 26,24" fill="url(#icGrad)"/>
+          <!-- Graduation Cap Base -->
+          <path d="M42,35 L62,44 L82,35 L82,44 L62,53 L42,44 Z" fill="url(#icGrad)"/>
+          <!-- Left Tassel -->
+          <line x1="34" y1="28" x2="34" y2="52" stroke="#e87a46" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="34,49 30,60 38,60" fill="#e87a46"/>
+          <!-- Hexagonal 'c' -->
+          <path d="M80,56 L62,67 L34,51 L34,96 L62,113 L82,101" fill="none" stroke="url(#icGrad)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Clear Pill 'i' Dot & Stem -->
+          <circle cx="104" cy="54" r="9.5" fill="#24b393"/>
+          <line x1="104" y1="76" x2="104" y2="104" stroke="#24b393" stroke-width="16" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text" style="color: #ffffff; text-decoration: none;">iConnect</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it Works</a>
+        <a href="payments.html">Payments</a>
+        <a href="admin-login.html" class="active">Admin Portal</a>
+      </nav>
+
+      <div class="nav-actions" id="nav-auth-buttons">
+        <a href="login.html" class="btn-ghost">Log in</a>
+        <a href="register.html" class="btn-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-wrapper">
+      <div class="glass-card auth-card">
+        <h2>Admin Portal Login</h2>
+        <p class="muted">Authorized iConnect Administrators Only</p>
+        <div class="info-banner">
+          Demo Credentials: <strong>admin@iconnect.co.za</strong> / <strong>admin123</strong>
+        </div>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label>Admin Email</label>
+            <input type="email" id="admin-email" required value="ramafalosheilamaite@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>Admin Password</label>
+            <input type="password" id="admin-password" required value="sheila@iconnect22" />
+          </div>
+          <button type="submit" class="btn-primary full-width">Access Admin Dashboard</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

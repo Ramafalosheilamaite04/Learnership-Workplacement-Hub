@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — iConnect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="admin-dashboard">
+
+  <div class="bg-canvas"></div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 1.55rem;">
+        <svg width="46" height="46" viewBox="0 0 136 130" xmlns="http://w3.org/2000/svg" style="border-radius: 11px; background: #161b1e; padding: 5px; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0;">
+          <defs>
+            <linearGradient id="icGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e87a46"/>
+              <stop offset="100%" stop-color="#24b393"/>
+            </linearGradient>
+          </defs>
+          <polygon points="62,8 98,24 62,40 26,24" fill="url(#icGrad)"/>
+          <path d="M42,35 L62,44 L82,35 L82,44 L62,53 L42,44 Z" fill="url(#icGrad)"/>
+          <line x1="34" y1="28" x2="34" y2="52" stroke="#e87a46" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="34,49 30,60 38,60" fill="#e87a46"/>
+          <path d="M80,56 L62,67 L34,51 L34,96 L62,113 L82,101" fill="none" stroke="url(#icGrad)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="104" cy="54" r="9.5" fill="#24b393"/>
+          <line x1="104" y1="76" x2="104" y2="104" stroke="#24b393" stroke-width="16" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text" style="background: linear-gradient(90deg, #e87a46 0%, #24b393 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">iConnect</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it Works</a>
+        <a href="payments.html">Payments</a>
+        <a href="admin-dashboard.html" class="active">Admin Portal</a>
+      </nav>
+
+      <div class="nav-actions" id="nav-auth-buttons">
+        <button class="btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="dash-header">
+      <div>
+        <h1>iConnect Admin Control Center</h1>
+        <p class="muted">Monitor every registration, payment, slot, and match — and approve actions in one click</p>
+      </div>
+      <div class="dash-actions">
+        <button class="btn-card" style="margin-top:0;width:auto;" onclick="renderAdminDashboard()">Refresh Activity</button>
+        <button class="btn-ghost" onclick="logout()">Logout Admin</button>
+      </div>
+    </div>
+
+    <!-- MONEY + STATS - NEW -->
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:16px; margin-bottom:28px;">
+      <div class="glass-card" style="text-align:center; border-color: rgba(36,179,147,0.5);">
+        <p class="muted" style="font-size:0.85rem;"> TOTAL MONEY MADE</p>
+        <h2 id="stat-total-revenue" style="color:#5eead4; font-size:2rem; margin:6px 0;">R0</h2>
+        <small class="muted" id="stat-revenue-breakdown">R200 memberships + R500 matches</small>
+      </div>
+      <div class="glass-card" style="text-align:center;">
+        <p class="muted" style="font-size:0.85rem;"> COMPANIES</p>
+        <h2 id="stat-total-companies" style="font-size:2rem; margin:6px 0;">0</h2>
+        <small class="muted" id="stat-companies-breakdown">0 Host • 0 Placement</small>
+      </div>
+      <div class="glass-card" style="text-align:center;">
+        <p class="muted" style="font-size:0.85rem;"> PENDING APPROVAL</p>
+        <h2 id="stat-pending" style="color:#fdba74; font-size:2rem; margin:6px 0;">0</h2>
+        <small class="muted">Need your approval</small>
+      </div>
+      <div class="glass-card" style="text-align:center;">
+        <p class="muted" style="font-size:0.85rem;">AUTO-MATCHES</p>
+        <h2 id="stat-matches" style="font-size:2rem; margin:6px 0;">0</h2>
+        <small class="muted" id="stat-matches-breakdown">0 Unlocked • 0 Locked</small>
+      </div>
+      <div class="glass-card" style="text-align:center;">
+        <p class="muted" style="font-size:0.85rem;"> SLOTS POSTED</p>
+        <h2 id="stat-slots" style="font-size:2rem; margin:6px 0;">0</h2>
+        <small class="muted" id="stat-slots-breakdown">0 Open • 0 Matched</small>
+      </div>
+    </div>
+
+    <!-- LIVE ACTIVITY & ONE-CLICK APPROVAL FEED -->
+    <div id="admin-live-alerts" class="glass-card" style="margin-bottom: 28px; border-color: rgba(232, 122, 70, 0.55);"></div>
+
+    <!-- TABLE 1: COMPANIES & PAYMENT VERIFICATION -->
+    <div class="glass-card" style="margin-bottom: 28px;">
+      <h3>1. Registered Companies &amp; Membership Approval</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Type</th>
+              <th>Office Building &amp; Province</th>
+              <th>Email &amp; Payment Ref</th>
+              <th>Payment Status</th>
+              <th>Account Status</th>
+              <th>Admin Approval</th>
+            </tr>
+          </thead>
+          <tbody id="admin-company-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TABLE 2: ALL HOST & PLACEMENT SLOTS -->
+    <div class="glass-card" style="margin-bottom: 28px;">
+      <h3>2. All Host Requests &amp; Placement Workplace Slots</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Qualification / Department</th>
+              <th>Office Location</th>
+              <th>Slots / Learners</th>
+              <th>Top-Up Status</th>
+              <th>Slot Status</th>
+            </tr>
+          </thead>
+          <tbody id="admin-slots-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TABLE 3: AUTOMATED MATCHES & UNLOCK APPROVAL -->
+    <div class="glass-card" style="margin-bottom: 28px;">
+      <h3>3. Automated Matches &amp; Fee Approval</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Match ID</th>
+              <th>Host Company</th>
+              <th>Placement Workplace &amp; Building</th>
+              <th>Field / Qualification</th>
+              <th>Learners Matched</th>
+              <th>Fee Due (R500/ea)</th>
+              <th>Admin Approval</th>
+            </tr>
+          </thead>
+          <tbody id="admin-matches-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TABLE 4: MONEY - PAYMENTS LEDGER - NEW -->
+    <div class="glass-card" style="border-color: rgba(36,179,147,0.5);">
+      <h3>4. 💰 Money Made — Full Payments Ledger</h3>
+      <p class="muted" style="font-size:0.9rem;">Every R200 membership + every R500 per-learner match payment. Only Paid / Pending counts as money received.</p>
+      <div class="table-responsive" style="margin-top:12px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Type</th>
+              <th>Payment Ref</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Learners</th>
+            </tr>
+          </thead>
+          <tbody id="admin-payments-table"></tbody>
+        </table>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:14px; flex-wrap:wrap; gap:10px;">
+        <strong>Total Collected: <span id="ledger-total" style="color:#5eead4;">R0</span></strong>
+        <span class="muted" id="ledger-count">0 payments</span>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

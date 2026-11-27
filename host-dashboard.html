@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Dashboard — iConnect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="host-dashboard">
+
+  <div class="bg-canvas"></div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 1.55rem;">
+        <svg width="46" height="46" viewBox="0 0 136 130" xmlns="http://w3.org" style="border-radius: 11px; background: #161b1e; padding: 5px; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0;">
+          <defs>
+            <linearGradient id="icGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e87a46"/>
+              <stop offset="100%" stop-color="#24b393"/>
+            </linearGradient>
+          </defs>
+          <polygon points="62,8 98,24 62,40 26,24" fill="url(#icGrad)"/>
+          <path d="M42,35 L62,44 L82,35 L82,44 L62,53 L42,44 Z" fill="url(#icGrad)"/>
+          <line x1="34" y1="28" x2="34" y2="52" stroke="#e87a46" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="34,49 30,60 38,60" fill="#e87a46"/>
+          <path d="M80,56 L62,67 L34,51 L34,96 L62,113 L82,101" fill="none" stroke="url(#icGrad)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="104" cy="54" r="9.5" fill="#24b393"/>
+          <line x1="104" y1="76" x2="104" y2="104" stroke="#24b393" stroke-width="16" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text" style="background: linear-gradient(90deg, #e87a46 0%, #24b393 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">iConnect</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it Works</a>
+        <a href="payments.html">Payments</a>
+        <a href="admin-login.html">Admin Portal</a>
+      </nav>
+
+      <div class="nav-actions" id="nav-auth-buttons">
+        <button class="btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="dash-header">
+      <div>
+        <span class="role-pill host">HOST COMPANY</span>
+        <h1 id="host-company-title">Host Company Name</h1>
+        <p class="muted" id="host-company-meta" style="margin-bottom: 4px;">Province • Active Verified Account</p>
+        <p style="color: #5eead4; font-size: 0.95rem;" id="host-company-location">Office Building: Loading...</p>
+      </div>
+      <div class="dash-actions">
+        <a href="payments.html" class="btn-primary">Pay Placement Fee (R500/Learner)</a>
+        <button class="btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- AUTOMATED MATCH & PAYMENT NOTIFICATIONS -->
+    <div id="company-notifications" style="margin-bottom: 24px;"></div>
+
+    <div class="two-col-grid">
+      <div class="glass-card">
+        <h3>Request Placement Sites (Auto-Matches Instantly)</h3>
+        <form onsubmit="addHostRequest(event)">
+          <div class="form-group">
+            <label>Qualification / Learnership Field</label>
+            <input type="text" id="host-qual" required placeholder="e.g. IT Support, Business Admin, Finance" />
+          </div>
+          <div class="form-group">
+            <label>Number of Learners</label>
+            <input type="number" id="host-count" min="1" required placeholder="e.g. 10" />
+          </div>
+          <div class="form-group">
+            <label>Host Office / Training Building</label>
+            <input type="text" id="host-building" required placeholder="e.g. Bryanston Gate Office Park, Sandton" />
+          </div>
+          <button type="submit" class="btn-primary full-width">Submit &amp; Auto-Match Learners</button>
+        </form>
+      </div>
+
+      <div class="glass-card">
+        <h3>Your Learner Cohorts &amp; Automated Matches</h3>
+        <ul id="host-requests-list" class="feature-list"></ul>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
